@@ -171,16 +171,16 @@ INSERT INTO tags (id, name, use_count) VALUES
 -- ============================================
 
 INSERT INTO resources (id, title, description, url, cover_image, file_type, file_size, category_id, user_id, view_count, download_count, favorite_count, avg_rating, status, created_at) VALUES
-(1, 'Spring Boot 3 实战教程', '从零开始学习Spring Boot 3，涵盖自动配置、数据访问、安全认证、微服务等核心内容。适合有Java基础的开发者。', 'https://spring.io/guides', 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop', 'link', 0, 5, 1, 156, 45, 12, 4.5, 1, '2026-02-07 09:00:00'),
-(2, 'Vue 3 组合式API完全指南', '深入理解Vue 3 Composition API，包括ref、reactive、computed、watch等核心概念，配合TypeScript实践。', 'https://vuejs.org/guide/', 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=300&fit=crop', 'link', 0, 5, 2, 203, 67, 18, 4.8, 1, '2026-02-08 10:30:00'),
-(3, 'Python数据分析入门到精通', '使用Pandas、NumPy、Matplotlib进行数据处理与可视化，附带实战案例和Jupyter Notebook。', 'https://pandas.pydata.org/docs/', 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=300&fit=crop', 'document', 15728640, 6, 3, 189, 52, 15, 4.3, 1, '2026-02-08 14:00:00'),
-(4, '机器学习算法详解与实现', '系统讲解监督学习、无监督学习和强化学习的经典算法，配有Python代码实现和数学推导。', 'https://scikit-learn.org/', 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=300&fit=crop', 'document', 20971520, 7, 1, 245, 89, 22, 4.7, 1, '2026-02-09 08:15:00'),
-(5, 'MySQL高性能优化指南', '涵盖索引优化、查询优化、分库分表、主从复制等MySQL高级特性，助力数据库性能提升。', 'https://dev.mysql.com/doc/', 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=400&h=300&fit=crop', 'document', 8388608, 5, 4, 132, 38, 9, 4.2, 1, '2026-02-09 16:45:00'),
-(6, 'Docker容器化部署实践', '学习Docker基础命令、Dockerfile编写、Docker Compose编排，以及生产环境最佳实践。', 'https://docs.docker.com/', 'https://images.unsplash.com/photo-1605745341112-85968b19335b?w=400&h=300&fit=crop', 'video', 524288000, 5, 2, 178, 56, 14, 4.6, 1, '2026-02-10 11:00:00'),
-(7, 'UI/UX设计原理与Figma实战', '从设计原理出发，结合Figma工具实操，打造专业级用户界面设计能力。', 'https://www.figma.com/resources/', 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop', 'video', 1073741824, 8, 3, 167, 43, 11, 4.4, 1, '2026-02-10 15:30:00'),
-(8, '深度学习与神经网络入门', '使用PyTorch框架从零搭建神经网络，包括CNN、RNN、Transformer等模型架构详解。', 'https://pytorch.org/tutorials/', 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&h=300&fit=crop', 'link', 0, 7, 4, 198, 71, 19, 4.6, 1, '2026-02-11 09:00:00'),
-(9, 'JavaScript ES6+新特性全解', '系统梳理ES6至ES2024的全部新语法特性，包括解构、Promise、async/await、模块化等。', 'https://developer.mozilla.org/zh-CN/docs/Web/JavaScript', 'https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=400&h=300&fit=crop', 'document', 5242880, 5, 5, 143, 41, 10, 4.1, 1, '2026-02-11 14:20:00'),
-(10, '算法与数据结构进阶指南', '涵盖常见算法思想（贪心、分治、动态规划）和高级数据结构（红黑树、图、堆），LeetCode实战配套。', 'https://leetcode.cn/', 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=400&h=300&fit=crop', 'link', 0, 4, 1, 267, 95, 25, 4.9, 1, '2026-02-12 10:00:00');
+(1, 'Spring Boot 3 实战教程', '从零开始学习Spring Boot 3，涵盖自动配置、数据访问、安全认证、微服务等核心内容。适合有Java基础的开发者。', 'https://spring.io/guides', 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop', 'link', 0, 5, 1, 156, 45, 12, 4.5, 1, DATE_SUB(NOW(), INTERVAL 21 DAY)),
+(2, 'Vue 3 组合式API完全指南', '深入理解Vue 3 Composition API，包括ref、reactive、computed、watch等核心概念，配合TypeScript实践。', 'https://vuejs.org/guide/', 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=300&fit=crop', 'link', 0, 5, 2, 203, 67, 18, 4.8, 1, DATE_SUB(NOW(), INTERVAL 18 DAY)),
+(3, 'Python数据分析入门到精通', '使用Pandas、NumPy、Matplotlib进行数据处理与可视化，附带实战案例和Jupyter Notebook。', 'https://pandas.pydata.org/docs/', 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=300&fit=crop', 'document', 15728640, 6, 3, 189, 52, 15, 4.3, 1, DATE_SUB(NOW(), INTERVAL 15 DAY)),
+(4, '机器学习算法详解与实现', '系统讲解监督学习、无监督学习和强化学习的经典算法，配有Python代码实现和数学推导。', 'https://scikit-learn.org/', 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=300&fit=crop', 'document', 20971520, 7, 1, 245, 89, 22, 4.7, 1, DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(5, 'MySQL高性能优化指南', '涵盖索引优化、查询优化、分库分表、主从复制等MySQL高级特性，助力数据库性能提升。', 'https://dev.mysql.com/doc/', 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=400&h=300&fit=crop', 'document', 8388608, 5, 4, 132, 38, 9, 4.2, 1, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(6, 'Docker容器化部署实践', '学习Docker基础命令、Dockerfile编写、Docker Compose编排，以及生产环境最佳实践。', 'https://docs.docker.com/', 'https://images.unsplash.com/photo-1605745341112-85968b19335b?w=400&h=300&fit=crop', 'video', 524288000, 5, 2, 178, 56, 14, 4.6, 1, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(7, 'UI/UX设计原理与Figma实战', '从设计原理出发，结合Figma工具实操，打造专业级用户界面设计能力。', 'https://www.figma.com/resources/', 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop', 'video', 1073741824, 8, 3, 167, 43, 11, 4.4, 1, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(8, '深度学习与神经网络入门', '使用PyTorch框架从零搭建神经网络，包括CNN、RNN、Transformer等模型架构详解。', 'https://pytorch.org/tutorials/', 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&h=300&fit=crop', 'link', 0, 7, 4, 198, 71, 19, 4.6, 1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(9, 'JavaScript ES6+新特性全解', '系统梳理ES6至ES2024的全部新语法特性，包括解构、Promise、async/await、模块化等。', 'https://developer.mozilla.org/zh-CN/docs/Web/JavaScript', 'https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=400&h=300&fit=crop', 'document', 5242880, 5, 5, 143, 41, 10, 4.1, 1, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(10, '算法与数据结构进阶指南', '涵盖常见算法思想（贪心、分治、动态规划）和高级数据结构（红黑树、图、堆），LeetCode实战配套。', 'https://leetcode.cn/', 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=400&h=300&fit=crop', 'link', 0, 4, 1, 267, 95, 25, 4.9, 1, DATE_SUB(NOW(), INTERVAL 1 DAY));
 
 -- ============================================
 -- 示例数据 - 资源标签关联
@@ -231,28 +231,62 @@ INSERT INTO ratings (user_id, resource_id, score, comment, created_at) VALUES
 (5, 9, 4, 'JS新特性总结得很全面。', '2026-02-12 09:00:00');
 
 -- ============================================
--- 示例数据 - 浏览历史 (近7天)
+-- 示例数据 - 浏览历史 (近7天 + 今日)
 -- ============================================
 
 INSERT INTO browse_history (user_id, resource_id, created_at) VALUES
-(2, 1, '2026-02-07 10:00:00'), (2, 2, '2026-02-07 14:00:00'),
-(2, 4, '2026-02-08 09:00:00'), (2, 10, '2026-02-08 16:00:00'),
-(3, 2, '2026-02-07 11:00:00'), (3, 5, '2026-02-08 10:00:00'),
-(3, 7, '2026-02-09 14:00:00'), (3, 3, '2026-02-10 09:00:00'),
-(4, 1, '2026-02-08 08:00:00'), (4, 3, '2026-02-09 11:00:00'),
-(4, 6, '2026-02-10 10:00:00'), (4, 8, '2026-02-11 15:00:00'),
-(5, 8, '2026-02-09 09:00:00'), (5, 9, '2026-02-10 14:00:00'),
-(5, 10, '2026-02-11 08:00:00'), (5, 4, '2026-02-12 10:00:00'),
-(2, 6, '2026-02-10 11:00:00'), (3, 1, '2026-02-11 09:00:00'),
-(4, 10, '2026-02-12 08:00:00'), (5, 2, '2026-02-12 14:00:00');
+-- 6天前
+(2, 1, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(3, 2, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(4, 3, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+-- 5天前
+(2, 4, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(3, 5, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(5, 6, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(4, 1, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+-- 4天前
+(2, 7, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(3, 8, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(4, 9, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(5, 10, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+-- 3天前
+(2, 10, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(3, 1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(4, 2, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(5, 3, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(2, 6, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+-- 2天前
+(3, 4, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(4, 5, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(5, 7, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(2, 9, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(3, 10, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+-- 1天前
+(4, 8, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(5, 1, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(2, 3, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(3, 6, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+-- 今日浏览
+(2, 2, NOW()),
+(3, 7, NOW()),
+(4, 10, NOW()),
+(5, 4, NOW()),
+(2, 8, NOW()),
+(3, 9, NOW()),
+(4, 6, NOW()),
+(5, 5, NOW());
 
 -- ============================================
 -- 示例数据 - 操作日志
 -- ============================================
 
 INSERT INTO operation_logs (user_id, username, operation, method, params, ip, created_at) VALUES
-(1, 'admin', '创建资源: Spring Boot 3 实战教程', 'POST /api/resources', '{"title":"Spring Boot 3 实战教程"}', '127.0.0.1', '2026-02-07 09:00:00'),
-(1, 'admin', '创建分类: 编程开发', 'POST /api/admin/categories', '{"name":"编程开发"}', '127.0.0.1', '2026-02-07 08:00:00'),
-(1, 'admin', '更新用户状态: lisi', 'PUT /api/admin/users/3/status', '{"status":1}', '127.0.0.1', '2026-02-08 10:00:00'),
-(1, 'admin', '创建资源: 机器学习算法详解与实现', 'POST /api/resources', '{"title":"机器学习算法详解与实现"}', '127.0.0.1', '2026-02-09 08:15:00'),
-(1, 'admin', '删除分类: 测试分类', 'DELETE /api/admin/categories/99', '{"id":99}', '127.0.0.1', '2026-02-10 14:00:00');
+(1, 'admin', '创建资源: Spring Boot 3 实战教程', 'POST /api/resources', '{"title":"Spring Boot 3 实战教程"}', '127.0.0.1', DATE_SUB(NOW(), INTERVAL 21 DAY)),
+(1, 'admin', '创建分类: 编程开发', 'POST /api/admin/categories', '{"name":"编程开发"}', '127.0.0.1', DATE_SUB(NOW(), INTERVAL 21 DAY)),
+(1, 'admin', '更新用户状态: lisi', 'PUT /api/admin/users/3/status', '{"status":1}', '127.0.0.1', DATE_SUB(NOW(), INTERVAL 14 DAY)),
+(1, 'admin', '创建资源: 机器学习算法详解与实现', 'POST /api/resources', '{"title":"机器学习算法详解与实现"}', '127.0.0.1', DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(1, 'admin', '审核通过资源: Docker容器化部署实践', 'PUT /api/admin/resources/6/approve', '', '127.0.0.1', DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(1, 'admin', '审核通过资源: UI/UX设计原理与Figma实战', 'PUT /api/admin/resources/7/approve', '', '127.0.0.1', DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(1, 'admin', '更新用户状态: wangwu', 'PUT /api/admin/users/4/status', '{"status":1}', '127.0.0.1', DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(1, 'admin', '审核通过资源: 算法与数据结构进阶指南', 'PUT /api/admin/resources/10/approve', '', '127.0.0.1', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(1, 'admin', '删除分类: 测试分类', 'DELETE /api/admin/categories/99', '{"id":99}', '127.0.0.1', NOW());

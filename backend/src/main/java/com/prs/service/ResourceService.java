@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -24,6 +25,8 @@ public class ResourceService {
 
     @Autowired
     private ResourceMapper resourceMapper;
+    @Autowired
+    private CategoryMapper categoryMapper;
     @Autowired
     private ResourceTagMapper resourceTagMapper;
     @Autowired
@@ -44,7 +47,14 @@ public class ResourceService {
             wrapper.and(w -> w.like(Resource::getTitle, keyword).or().like(Resource::getDescription, keyword));
         }
         if (categoryId != null) {
-            wrapper.eq(Resource::getCategoryId, categoryId);
+            List<Long> categoryIds = new ArrayList<>();
+            categoryIds.add(categoryId);
+            List<Category> children = categoryMapper.selectList(
+                    new LambdaQueryWrapper<Category>().eq(Category::getParentId, categoryId).eq(Category::getStatus, 1));
+            for (Category child : children) {
+                categoryIds.add(child.getId());
+            }
+            wrapper.in(Resource::getCategoryId, categoryIds);
         }
         wrapper.orderByDesc(Resource::getCreatedAt);
 

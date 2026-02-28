@@ -7,7 +7,7 @@
 ### 使用 Docker（推荐）
 
 ```bash
-docker-compose up --build
+docker-compose up --build -d
 ```
 
 服务启动后：

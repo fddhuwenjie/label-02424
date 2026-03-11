@@ -9,6 +9,7 @@ import com.prs.entity.Category;
 import com.prs.entity.OperationLog;
 import com.prs.entity.Resource;
 import com.prs.entity.User;
+import java.util.List;
 import com.prs.mapper.ResourceMapper;
 import com.prs.mapper.UserMapper;
 import com.prs.service.CategoryService;
@@ -113,6 +114,12 @@ public class AdminController {
     }
 
     // ===== 分类管理 =====
+
+    @GetMapping("/categories")
+    public Result<List<Category>> listAllCategories() {
+        checkAdmin();
+        return Result.success(categoryService.getAllCategoryList());
+    }
 
     @PostMapping("/categories")
     public Result<?> createCategory(@RequestBody Category category, HttpServletRequest request) {

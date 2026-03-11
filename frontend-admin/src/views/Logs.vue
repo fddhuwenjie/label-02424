@@ -28,18 +28,18 @@
       >
         <el-table-column prop="id" label="ID" width="80" />
         <el-table-column prop="username" label="操作用户" width="140" />
-        <el-table-column prop="operation" label="操作类型" width="140">
+        <el-table-column label="操作类型" width="120">
           <template #default="{ row }">
             <el-tag
               :type="getOperationTagType(row.operation)"
               size="small"
               effect="light"
             >
-              {{ row.operation }}
+              {{ getOperationLabel(row.operation) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="content" label="操作内容" min-width="260" show-overflow-tooltip />
+        <el-table-column prop="operation" label="操作内容" min-width="260" show-overflow-tooltip />
         <el-table-column prop="ip" label="IP 地址" width="150" />
         <el-table-column prop="createdAt" label="操作时间" width="180" />
       </el-table>
@@ -76,13 +76,19 @@ const pagination = reactive({
   total: 0,
 })
 
+function getOperationLabel(operation: string): string {
+  if (!operation) return '未知'
+  const colon = operation.indexOf(':')
+  return colon > -1 ? operation.slice(0, colon).trim() : operation
+}
+
 function getOperationTagType(operation: string): '' | 'success' | 'warning' | 'danger' | 'info' {
   if (!operation) return 'info'
   const op = operation.toLowerCase()
   if (op.includes('登录') || op.includes('login')) return 'success'
   if (op.includes('删除') || op.includes('delete')) return 'danger'
-  if (op.includes('修改') || op.includes('update') || op.includes('编辑')) return 'warning'
-  if (op.includes('新增') || op.includes('create') || op.includes('添加')) return ''
+  if (op.includes('修改') || op.includes('update') || op.includes('编辑') || op.includes('更新') || op.includes('审核')) return 'warning'
+  if (op.includes('新增') || op.includes('create') || op.includes('添加') || op.includes('创建')) return ''
   return 'info'
 }
 

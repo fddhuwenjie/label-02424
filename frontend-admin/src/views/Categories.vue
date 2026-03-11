@@ -57,7 +57,7 @@
         <el-form-item label="父分类">
           <el-select v-model="form.parentId" placeholder="无 (顶级分类)" clearable style="width: 100%">
             <el-option
-              v-for="cat in allCategories"
+              v-for="cat in parentOptions"
               :key="cat.id"
               :label="cat.name"
               :value="cat.id"
@@ -86,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { Plus } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import {
@@ -116,6 +116,11 @@ const form = reactive({
 const rules: FormRules = {
   name: [{ required: true, message: '请输入分类名称', trigger: 'blur' }],
 }
+
+const parentOptions = computed(() => {
+  if (!isEdit.value) return allCategories.value
+  return allCategories.value.filter((cat: any) => cat.id !== editId.value && cat.parentId !== editId.value)
+})
 
 async function fetchData() {
   loading.value = true

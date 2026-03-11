@@ -105,7 +105,7 @@ export function getCategoryTree() {
 }
 
 export function getCategoryList() {
-  return request.get('/api/categories/list')
+  return request.get('/api/admin/categories')
 }
 
 export function createCategory(data: {

@@ -49,6 +49,12 @@ public class CategoryService {
                         .orderByAsc(Category::getSortOrder));
     }
 
+    public List<Category> getAllCategoryList() {
+        return categoryMapper.selectList(
+                new LambdaQueryWrapper<Category>()
+                        .orderByAsc(Category::getSortOrder));
+    }
+
     /** 返回分类 id -> name，供管理端列表展示分类名 */
     public Map<Long, String> getCategoryIdNameMap() {
         List<Category> list = getCategoryList();
@@ -73,6 +79,7 @@ public class CategoryService {
         existing.setParentId(category.getParentId());
         existing.setIcon(category.getIcon());
         existing.setSortOrder(category.getSortOrder());
+        existing.setStatus(category.getStatus());
         categoryMapper.updateById(existing);
         log.info("更新分类: {}", existing.getName());
     }

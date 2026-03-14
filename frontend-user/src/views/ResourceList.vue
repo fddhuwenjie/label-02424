@@ -75,7 +75,7 @@
       </aside>
 
       <!-- 资源网格 -->
-      <div class="resources-main" v-loading="loading">
+      <div class="resources-main" v-loading="loading" element-loading-background="rgba(15, 23, 42, 0.6)">
         <div class="results-info">
           <span class="results-count">共 {{ total }} 个资源</span>
           <div class="active-filters" v-if="selectedCategoryId || selectedTagId || keyword">
@@ -103,32 +103,30 @@
           </div>
         </div>
 
-        <template v-if="!loading">
-          <div v-if="resources.length" class="resources-grid">
-            <ResourceCard
-              v-for="(resource, idx) in resources"
-              :key="resource.id"
-              :resource="resource"
-              :style="{ animationDelay: `${idx * 80}ms` }"
-              class="stagger-item"
-            />
-          </div>
+        <div v-if="resources.length" class="resources-grid">
+          <ResourceCard
+            v-for="(resource, idx) in resources"
+            :key="resource.id"
+            :resource="resource"
+            :style="firstLoad ? { animationDelay: `${idx * 80}ms` } : undefined"
+            :class="{ 'stagger-item': firstLoad }"
+          />
+        </div>
 
-          <div v-else class="empty-state">
-            <PackageOpen :size="48" />
-            <p>没有找到相关资源</p>
-          </div>
+        <div v-if="!loading && !resources.length" class="empty-state">
+          <PackageOpen :size="48" />
+          <p>没有找到相关资源</p>
+        </div>
 
-          <div class="pagination-wrapper" v-if="total > pageSize">
-            <el-pagination
-              v-model:current-page="currentPage"
-              :page-size="pageSize"
-              :total="total"
-              layout="prev, pager, next"
-              @current-change="handlePageChange"
-            />
-          </div>
-        </template>
+        <div class="pagination-wrapper" v-if="total > pageSize">
+          <el-pagination
+            v-model:current-page="currentPage"
+            :page-size="pageSize"
+            :total="total"
+            layout="prev, pager, next"
+            @current-change="handlePageChange"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -154,6 +152,7 @@ const resources = ref<any[]>([])
 const categories = ref<any[]>([])
 const tags = ref<any[]>([])
 const loading = ref(true)
+const firstLoad = ref(true)
 
 let debounceTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -210,6 +209,7 @@ async function loadResources() {
   } catch { /* ignore */ }
   finally {
     loading.value = false
+    firstLoad.value = false
   }
 }
 

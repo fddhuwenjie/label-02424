@@ -79,4 +79,14 @@ public class AuthService {
         user.setPassword(null);
         return user;
     }
+
+    public void updateInterests(Long userId, String interests) {
+        User user = userMapper.selectById(userId);
+        if (user == null) {
+            throw new BusinessException("用户不存在");
+        }
+        user.setInterests(interests);
+        userMapper.updateById(user);
+        log.info("用户{}更新兴趣偏好: {}", userId, interests);
+    }
 }

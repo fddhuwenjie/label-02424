@@ -97,7 +97,7 @@ public class ResourceService {
     }
 
     @Transactional
-    public void createResource(ResourceRequest request, Long userId) {
+    public void createResource(ResourceRequest request, Long userId, String role) {
         Resource resource = new Resource();
         resource.setTitle(XssUtils.stripTags(request.getTitle()));
         resource.setDescription(XssUtils.stripTags(request.getDescription()));
@@ -107,7 +107,7 @@ public class ResourceService {
         resource.setFileSize(request.getFileSize());
         resource.setCategoryId(request.getCategoryId());
         resource.setUserId(userId);
-        resource.setStatus(1);
+        resource.setStatus("admin".equals(role) ? 1 : 2);
         resource.setViewCount(0);
         resource.setDownloadCount(0);
         resource.setFavoriteCount(0);
@@ -133,10 +133,13 @@ public class ResourceService {
     }
 
     @Transactional
-    public void updateResource(Long id, ResourceRequest request) {
+    public void updateResource(Long id, ResourceRequest request, Long userId, String role) {
         Resource resource = resourceMapper.selectById(id);
         if (resource == null) {
             throw new BusinessException("资源不存在");
+        }
+        if (!"admin".equals(role) && !resource.getUserId().equals(userId)) {
+            throw new BusinessException(403, "无权修改此资源");
         }
         resource.setTitle(XssUtils.stripTags(request.getTitle()));
         resource.setDescription(XssUtils.stripTags(request.getDescription()));
@@ -147,8 +150,17 @@ public class ResourceService {
         resource.setCategoryId(request.getCategoryId());
         resourceMapper.updateById(resource);
 
-        // 更新标签
+        // 更新标签：先回收旧标签计数，再绑定新标签
         if (request.getTagIds() != null) {
+            List<ResourceTag> oldTags = resourceTagMapper.selectList(
+                    new LambdaQueryWrapper<ResourceTag>().eq(ResourceTag::getResourceId, id));
+            for (ResourceTag oldRt : oldTags) {
+                Tag tag = tagMapper.selectById(oldRt.getTagId());
+                if (tag != null && tag.getUseCount() > 0) {
+                    tag.setUseCount(tag.getUseCount() - 1);
+                    tagMapper.updateById(tag);
+                }
+            }
             resourceTagMapper.delete(
                     new LambdaQueryWrapper<ResourceTag>().eq(ResourceTag::getResourceId, id));
             for (Long tagId : request.getTagIds()) {
@@ -156,6 +168,11 @@ public class ResourceService {
                 rt.setResourceId(id);
                 rt.setTagId(tagId);
                 resourceTagMapper.insert(rt);
+                Tag tag = tagMapper.selectById(tagId);
+                if (tag != null) {
+                    tag.setUseCount(tag.getUseCount() + 1);
+                    tagMapper.updateById(tag);
+                }
             }
         }
 
@@ -163,7 +180,24 @@ public class ResourceService {
     }
 
     @Transactional
-    public void deleteResource(Long id) {
+    public void deleteResource(Long id, Long userId, String role) {
+        Resource resource = resourceMapper.selectById(id);
+        if (resource == null) {
+            throw new BusinessException("资源不存在");
+        }
+        if (!"admin".equals(role) && !resource.getUserId().equals(userId)) {
+            throw new BusinessException(403, "无权删除此资源");
+        }
+        // 回收标签计数
+        List<ResourceTag> oldTags = resourceTagMapper.selectList(
+                new LambdaQueryWrapper<ResourceTag>().eq(ResourceTag::getResourceId, id));
+        for (ResourceTag oldRt : oldTags) {
+            Tag tag = tagMapper.selectById(oldRt.getTagId());
+            if (tag != null && tag.getUseCount() > 0) {
+                tag.setUseCount(tag.getUseCount() - 1);
+                tagMapper.updateById(tag);
+            }
+        }
         resourceMapper.deleteById(id);
         resourceTagMapper.delete(
                 new LambdaQueryWrapper<ResourceTag>().eq(ResourceTag::getResourceId, id));

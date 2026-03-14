@@ -10,6 +10,7 @@ export interface UserInfo {
   role: string
   avatar: string
   email?: string
+  interests?: string
 }
 
 export const useUserStore = defineStore('user', () => {
@@ -55,6 +56,7 @@ export const useUserStore = defineStore('user', () => {
         role: data.role,
         avatar: data.avatar,
         email: data.email,
+        interests: data.interests,
       }
     } catch {
       logout()

@@ -18,6 +18,8 @@ docker-compose up --build -d
 
 ### 本地开发
 
+> **环境要求：** 前端使用 Vite 5 构建，**需要 Node.js ≥ 18**（推荐 Node 20 LTS）。Node 16 及以下版本会因缺少 `crypto.getRandomValues` 等 API 导致构建失败。
+
 #### 后端
 
 ```bash
@@ -160,7 +162,6 @@ label-02424/
 │   ├── project_design.md             # 项目设计文档
 │   └── api_documentation.md          # API 接口文档
 ├── docker-compose.yml                # Docker Compose 编排
-├── draft.md                          # 项目总结
 ├── README.md                         # 项目说明
 └── .gitignore
 ```

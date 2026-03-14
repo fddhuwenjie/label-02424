@@ -13,6 +13,10 @@ export function getUserInfo() {
   return request.get('/api/auth/info')
 }
 
+export function updateInterests(interests: string) {
+  return request.put('/api/auth/interests', { interests })
+}
+
 /* ── Resources ── */
 export function getResources(params: {
   page?: number

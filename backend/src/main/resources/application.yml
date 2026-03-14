@@ -12,9 +12,9 @@ spring:
       max-file-size: 50MB
       max-request-size: 50MB
   datasource:
-    url: jdbc:mysql://localhost:3306/prs_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
-    username: root
-    password: prs_root_2024
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/prs_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:prs_root_2024}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss
@@ -25,7 +25,7 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
   global-config:
     db-config:
       id-type: auto
@@ -39,8 +39,8 @@ upload:
 
 # JWT Configuration
 jwt:
-  secret: prs-jwt-secret-key-2024-personalized-resource-system-very-long-key
-  expiration: 86400000
+  secret: ${JWT_SECRET:prs-jwt-secret-key-2024-personalized-resource-system-very-long-key}
+  expiration: ${JWT_EXPIRATION:86400000}
 
 logging:
   level:

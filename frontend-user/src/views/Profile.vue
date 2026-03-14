@@ -98,6 +98,33 @@
         </div>
       </div>
 
+      <!-- 兴趣偏好设置 -->
+      <div class="interests-card glass-card">
+        <h3 class="interests-title">
+          <Sparkles :size="18" class="interests-icon" />
+          兴趣偏好设置
+        </h3>
+        <p class="interests-desc">选择您感兴趣的分类，系统将据此为您推荐个性化内容</p>
+        <div class="interests-tags">
+          <button
+            v-for="cat in allCategories"
+            :key="cat.id"
+            class="interest-tag"
+            :class="{ active: selectedInterests.includes(cat.id) }"
+            @click="toggleInterest(cat.id)"
+          >
+            {{ cat.name }}
+          </button>
+        </div>
+        <div class="interests-actions">
+          <button class="save-btn" :disabled="savingInterests" @click="saveInterests">
+            <Check :size="16" v-if="!savingInterests" />
+            <Loader :size="16" class="spin" v-else />
+            {{ savingInterests ? '保存中...' : '保存偏好' }}
+          </button>
+        </div>
+      </div>
+
       <!-- 快捷操作 -->
       <div class="quick-actions">
         <router-link to="/favorites" class="action-card glass-card">
@@ -119,22 +146,68 @@
 import { ref, onMounted } from 'vue'
 import {
   UserCircle, Shield, User as UserIcon, Smile, Mail,
-  Heart, LayoutGrid, ChevronRight,
+  Heart, LayoutGrid, ChevronRight, Sparkles, Check, Loader,
 } from 'lucide-vue-next'
+import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
-import { getFavorites } from '@/api'
+import { getFavorites, getCategories, updateInterests } from '@/api'
 
 const userStore = useUserStore()
 const favoriteCount = ref(0)
+const allCategories = ref<any[]>([])
+const selectedInterests = ref<number[]>([])
+const savingInterests = ref(false)
+
+function parseInterests(str?: string): number[] {
+  if (!str) return []
+  return str.split(',').map(Number).filter(Boolean)
+}
+
+function toggleInterest(id: number) {
+  const idx = selectedInterests.value.indexOf(id)
+  if (idx >= 0) {
+    selectedInterests.value.splice(idx, 1)
+  } else {
+    selectedInterests.value.push(id)
+  }
+}
+
+async function saveInterests() {
+  savingInterests.value = true
+  try {
+    const val = selectedInterests.value.join(',')
+    await updateInterests(val)
+    if (userStore.userInfo) {
+      userStore.userInfo.interests = val
+    }
+    ElMessage.success('偏好已保存')
+  } catch {
+    ElMessage.error('保存失败')
+  } finally {
+    savingInterests.value = false
+  }
+}
 
 onMounted(async () => {
   if (!userStore.userInfo) {
     await userStore.fetchUserInfo()
   }
+  selectedInterests.value = parseInterests(userStore.userInfo?.interests)
   try {
     const res = await getFavorites({ page: 1, size: 1 })
     const data = res.data?.data ?? res.data
     favoriteCount.value = data?.total ?? 0
+  } catch { /* ignore */ }
+  try {
+    const res = await getCategories()
+    const raw = res.data?.data ?? res.data
+    const list = Array.isArray(raw) ? raw : []
+    const flat: any[] = []
+    list.forEach((c: any) => {
+      flat.push(c)
+      if (c.children) c.children.forEach((ch: any) => flat.push(ch))
+    })
+    allCategories.value = flat
   } catch { /* ignore */ }
 })
 </script>
@@ -383,6 +456,99 @@ onMounted(async () => {
     color: var(--text-tertiary);
     transition: all var(--duration-normal) var(--ease-default);
   }
+}
+
+/* ── Interests ── */
+.interests-card {
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.interests-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+
+  .interests-icon {
+    color: var(--color-primary-light);
+  }
+}
+
+.interests-desc {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-4);
+}
+
+.interests-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.interest-tag {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+
+  &:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+  }
+
+  &.active {
+    color: #fff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+}
+
+.interests-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-default);
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 1s linear infinite;
 }
 
 /* ── States ── */

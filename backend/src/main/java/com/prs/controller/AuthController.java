@@ -35,4 +35,11 @@ public class AuthController {
         Long userId = (Long) request.getAttribute("userId");
         return Result.success(authService.getUserInfo(userId));
     }
+
+    @PutMapping("/interests")
+    public Result<?> updateInterests(@RequestBody Map<String, String> body, HttpServletRequest request) {
+        Long userId = (Long) request.getAttribute("userId");
+        authService.updateInterests(userId, body.get("interests"));
+        return Result.success();
+    }
 }

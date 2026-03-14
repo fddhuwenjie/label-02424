@@ -1,5 +1,6 @@
 package com.prs.common;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,8 @@ public class JwtInterceptor implements HandlerInterceptor {
     private static final Set<String> AUTH_REQUIRED_PREFIXES = Set.of(
             "/api/admin/",
             "/api/favorites",
-            "/api/auth/info"
+            "/api/auth/info",
+            "/api/auth/interests"
     );
 
     private static final Set<String> AUTH_REQUIRED_METHODS = Set.of(
@@ -76,7 +78,8 @@ public class JwtInterceptor implements HandlerInterceptor {
         if (requireAuth && !hasValidToken) {
             response.setStatus(401);
             response.setContentType("application/json;charset=UTF-8");
-            response.getWriter().write("{\"code\":401,\"message\":\"未登录或token已过期\"}");
+            Result<?> result = Result.error(401, "未登录或token已过期");
+            response.getWriter().write(new ObjectMapper().writeValueAsString(result));
             return false;
         }
 

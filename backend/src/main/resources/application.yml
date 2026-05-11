@@ -45,3 +45,8 @@ jwt:
 logging:
   level:
     com.prs: debug
+
+recommend:
+  tag-weight: ${RECOMMEND_TAG_WEIGHT:2.0}
+  category-weight: ${RECOMMEND_CATEGORY_WEIGHT:1.0}
+  rating-weight: ${RECOMMEND_RATING_WEIGHT:1.5}

@@ -29,6 +29,10 @@
           <el-icon><Folder /></el-icon>
           <span>分类管理</span>
         </el-menu-item>
+        <el-menu-item index="/tags">
+          <el-icon><PriceTag /></el-icon>
+          <span>标签管理</span>
+        </el-menu-item>
         <el-menu-item index="/users">
           <el-icon><User /></el-icon>
           <span>用户管理</span>
@@ -98,6 +102,7 @@ const titleMap: Record<string, string> = {
   '/dashboard': '仪表盘',
   '/resources': '资源管理',
   '/categories': '分类管理',
+  '/tags': '标签管理',
   '/users': '用户管理',
   '/logs': '操作日志',
 }

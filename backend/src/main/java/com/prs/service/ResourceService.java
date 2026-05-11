@@ -39,6 +39,8 @@ public class ResourceService {
     private RatingMapper ratingMapper;
     @Autowired
     private RecommendEngine recommendEngine;
+    @Autowired
+    private TagService tagService;
 
     public IPage<Resource> listResources(int page, int size, String keyword, Long categoryId, Long tagId) {
         LambdaQueryWrapper<Resource> wrapper = new LambdaQueryWrapper<>();
@@ -98,6 +100,7 @@ public class ResourceService {
 
     @Transactional
     public void createResource(ResourceRequest request, Long userId, String role) {
+        tagService.validateTagCount(request.getTagIds());
         Resource resource = new Resource();
         resource.setTitle(XssUtils.stripTags(request.getTitle()));
         resource.setDescription(XssUtils.stripTags(request.getDescription()));
@@ -134,6 +137,7 @@ public class ResourceService {
 
     @Transactional
     public void updateResource(Long id, ResourceRequest request, Long userId, String role) {
+        tagService.validateTagCount(request.getTagIds());
         Resource resource = resourceMapper.selectById(id);
         if (resource == null) {
             throw new BusinessException("资源不存在");

@@ -54,24 +54,11 @@
           </div>
         </div>
 
-        <!-- 标签过滤 -->
-        <div class="sidebar-section glass-card">
-          <h3 class="sidebar-title">
-            <Tag :size="16" />
-            标签筛选
-          </h3>
-          <div class="tags-list">
-            <button
-              v-for="tag in tags"
-              :key="tag.id"
-              class="tag-btn"
-              :class="{ active: selectedTagId === tag.id }"
-              @click="selectTag(tag.id)"
-            >
-              {{ tag.name }}
-            </button>
-          </div>
-        </div>
+        <!-- 标签过滤 - 词云图 -->
+        <TagCloud
+          :selected-tag-id="selectedTagId"
+          @select="handleTagCloudSelect"
+        />
       </aside>
 
       <!-- 资源网格 -->
@@ -138,6 +125,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { Search, X, FolderOpen, Tag, PackageOpen } from 'lucide-vue-next'
 import { getResources, getCategories, getTags } from '@/api'
 import ResourceCard from '@/components/ResourceCard.vue'
+import TagCloud from '@/components/TagCloud.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -170,7 +158,7 @@ const selectedCategoryName = computed(() => {
 
 const selectedTagName = computed(() => {
   if (!selectedTagId.value) return ''
-  return tags.value.find((t) => t.id === selectedTagId.value)?.name || ''
+  return tags.value.find((t: any) => t.id === selectedTagId.value)?.name || ''
 })
 
 onMounted(async () => {
@@ -261,6 +249,10 @@ function selectTag(id: number | null) {
   }
   currentPage.value = 1
   updateQuery()
+}
+
+function handleTagCloudSelect(tagId: number | null) {
+  selectTag(tagId)
 }
 
 function handlePageChange(page: number) {

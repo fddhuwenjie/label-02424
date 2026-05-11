@@ -82,8 +82,20 @@ export function deleteResource(id: number | string) {
 }
 
 /** 标签列表（用于新建/编辑资源） */
-export function getTags() {
-  return request.get('/api/tags')
+export function getTags(params?: { keyword?: string }) {
+  return request.get('/api/tags', { params })
+}
+
+export function createTag(data: { name: string }) {
+  return request.post('/api/tags', data)
+}
+
+export function updateTag(id: number | string, data: { name: string }) {
+  return request.put(`/api/tags/${id}`, data)
+}
+
+export function deleteTag(id: number | string) {
+  return request.delete(`/api/tags/${id}`)
 }
 
 /* ─── Users ─── */

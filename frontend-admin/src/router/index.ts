@@ -31,6 +31,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '分类管理' },
       },
       {
+        path: 'tags',
+        name: 'Tags',
+        component: () => import('@/views/Tags.vue'),
+        meta: { title: '标签管理' },
+      },
+      {
         path: 'users',
         name: 'Users',
         component: () => import('@/views/Users.vue'),

@@ -6,6 +6,12 @@ server:
       charset: UTF-8
       force: true
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
 spring:
   servlet:
     multipart:
